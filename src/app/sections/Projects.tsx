@@ -16,7 +16,7 @@ export function Projects({ theme }: { theme: Theme }) {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-14 overflow-hidden bg-linear-to-b from-ink via-from to-ink px-5 pb-8 pt-10 lg:px-9"
+      className="relative scroll-mt-14 overflow-hidden bg-linear-to-b from-ink via-from to-ink px-5 pb-8 pt-7 lg:px-9"
     >
       <div
         aria-hidden

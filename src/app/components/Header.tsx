@@ -47,7 +47,7 @@ export function Header() {
         initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto rounded-full bg-white p-1.5 shadow-[0_8px_30px_rgba(8,11,26,0.18)]"
+        className="pointer-events-auto rounded-full bg-ink/50 bg-linear-to-b from-white/10 to-white/10 p-1.5 shadow-[0_8px_30px_rgba(8,11,26,0.3)] backdrop-blur-xl backdrop-saturate-150"
       >
         <ul className="flex sm:gap-1">
           {sections.map(({ id, label }) => (
@@ -55,12 +55,12 @@ export function Header() {
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className="relative block rounded-full px-2.5 pb-2 pt-2.5 text-[15px] leading-none text-ink outline-highlight transition-colors hover:text-primary sm:px-6 sm:pb-2.5 sm:pt-3 sm:text-[17px]"
+                className="relative block rounded-full px-2.5 pb-2 pt-2.5 text-[15px] leading-none text-white transition-colors hover:text-soft sm:px-6 sm:pb-2.5 sm:pt-3 sm:text-[17px]"
               >
                 {active === id && (
                   <motion.span
                     layoutId="active-section"
-                    className="absolute inset-0 rounded-full bg-soft/35"
+                    className="absolute inset-0 rounded-full bg-white/16"
                     transition={{ type: "spring", stiffness: 350, damping: 32 }}
                   />
                 )}
