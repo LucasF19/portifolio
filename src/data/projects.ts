@@ -6,6 +6,7 @@ import floryu from "../assets/images/projects/floryu.webp";
 import imovie from "../assets/images/projects/imovie.webp";
 import musicPlayer from "../assets/images/projects/music-player.webp";
 import solarsMovies from "../assets/images/projects/solars-movies.webp";
+import projectSteve from "../assets/images/projects/steve.webp";
 
 type LinkType = "site" | "design" | "github";
 
@@ -50,6 +51,14 @@ export const projects: Project[] = [
     image: imovie,
     link: "https://i-movie-vmuy.vercel.app",
     linkType: "site",
+  },
+  {
+    title: "Steve",
+    description: "IA autonoma para experimentos de aprendizado de máquina, com para visualização dos resultados.",
+    technologies: ["Python", "ollama", "Qwen3"],
+    image: projectSteve,
+    link: "https://github.com/LucasF19/Projeto-Steve",
+    linkType: "github",
   },
   {
     title: "Music Player",
