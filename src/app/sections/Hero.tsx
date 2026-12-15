@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { HiArrowDown, HiArrowRight } from "react-icons/hi";
+import { HiArrowRight } from "react-icons/hi";
 
 import heroPersonalSmall from "../../assets/images/backgrounds/hero-personal-small.webp";
 import heroPersonal from "../../assets/images/backgrounds/hero-personal.webp";
@@ -164,13 +164,6 @@ export function Hero({ theme, onToggleTheme }: HeroProps) {
             className="relative flex items-center justify-between"
           >
             <SocialLinks className="flex md:hidden" />
-
-            {/* <a
-              href="#about"
-              className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 rounded-full bg-black/30 px-5 pb-2 pt-2.5 text-[13px] uppercase leading-none tracking-[0.25em] backdrop-blur-md transition-colors duration-300 hover:bg-black/50 md:flex"
-            >
-              <HiArrowDown aria-hidden className="-mt-0.5 size-4" />
-            </a> */}
 
             <div className="ml-auto rounded-full bg-black/30 py-1 pl-4 pr-2 backdrop-blur-md">
               <ThemeToggle theme={theme} onToggle={onToggleTheme} />
