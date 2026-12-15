@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 import { sections } from "../../data/links";
 
@@ -29,94 +28,48 @@ function useActiveSection() {
   return active;
 }
 
+/** Menu em formato de pílula, flutuando no centro do topo. */
 export function Header() {
   const active = useActiveSection();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
-  useEffect(() => scrollY.on("change", (y) => setIsScrolled(y > 40)), [scrollY]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [isOpen]);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        isScrolled || isOpen ? "bg-ink/90 backdrop-blur-md" : ""
-      }`}
-    >
-      <nav aria-label="Principal" className="flex h-16 items-center px-5 lg:px-9">
-        <ul className="hidden gap-10 md:flex lg:gap-14">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center pt-7 lg:pt-9">
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-highlight"
+      />
+
+      <motion.nav
+        aria-label="Principal"
+        initial={{ opacity: 0, y: -24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto rounded-full bg-white p-1.5 shadow-[0_8px_30px_rgba(8,11,26,0.18)]"
+      >
+        <ul className="flex sm:gap-1">
           {sections.map(({ id, label }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className="relative block py-2 text-[19px] font-light text-white transition-colors hover:text-soft"
+                className="relative block rounded-full px-2.5 pb-2 pt-2.5 text-[15px] leading-none text-ink outline-highlight transition-colors hover:text-primary sm:px-6 sm:pb-2.5 sm:pt-3 sm:text-[17px]"
               >
-                {label}
                 {active === id && (
                   <motion.span
                     layoutId="active-section"
-                    className="absolute inset-x-0 bottom-0.5 h-0.5 rounded-full bg-soft"
+                    className="absolute inset-0 rounded-full bg-soft/35"
                     transition={{ type: "spring", stiffness: 350, damping: 32 }}
                   />
                 )}
+                <span className="relative">{label}</span>
               </a>
             </li>
           ))}
         </ul>
-
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-          className="-mr-2 ml-auto p-2 text-white md:hidden"
-        >
-          {isOpen ? <HiOutlineX className="size-7" /> : <HiOutlineMenu className="size-7" />}
-        </button>
-      </nav>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.ul
-            // Não animar height "auto": a medição do Framer Motion cancela a rolagem até a seção.
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full bg-ink/95 px-5 pb-3 md:hidden"
-          >
-            {sections.map(({ id, label }) => (
-              <li key={id} className="border-t border-white/10">
-                <a
-                  href={`#${id}`}
-                  onClick={() => setIsOpen(false)}
-                  className={`block py-4 text-lg ${active === id ? "text-soft" : "text-white"}`}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-soft"
-      />
+      </motion.nav>
     </header>
   );
 }

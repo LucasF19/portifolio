@@ -16,11 +16,11 @@ export function Projects({ theme }: { theme: Theme }) {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden bg-linear-to-b from-from to-to px-5 pb-10 pt-20 lg:px-9"
+      className="relative scroll-mt-14 overflow-hidden bg-linear-to-b from-ink via-from to-ink px-5 pb-8 pt-10 lg:px-9"
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(38rem_26rem_at_18%_38%,var(--theme-primary),transparent_70%),radial-gradient(42rem_28rem_at_82%_72%,var(--theme-primary),transparent_70%)] opacity-60"
+        className="absolute inset-0 bg-[radial-gradient(38rem_26rem_at_18%_38%,var(--theme-primary),transparent_70%),radial-gradient(42rem_28rem_at_82%_72%,var(--theme-primary),transparent_70%)] opacity-60 mask-y-from-75% mask-y-to-100%"
       />
 
       <div className="relative mx-auto max-w-[1600px]">
@@ -43,7 +43,7 @@ export function Projects({ theme }: { theme: Theme }) {
             <div
               key={index}
               aria-hidden
-              className="group hidden min-h-60 items-center justify-center rounded-[18px] border-2 border-dashed border-white/10 bg-white/[0.03] transition duration-500 hover:border-white/20 hover:bg-white/5 sm:flex"
+              className="group hidden min-h-[21.5rem] items-center justify-center rounded-[28px] border-2 border-dashed border-white/10 bg-white/[0.03] transition duration-500 hover:border-white/20 hover:bg-white/5 sm:flex"
             >
               <FaCirclePlus className="size-10 text-white/15 transition duration-500 group-hover:scale-110 group-hover:text-white/30" />
             </div>

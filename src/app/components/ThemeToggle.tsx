@@ -17,7 +17,7 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       onClick={onToggle}
       className="flex items-center gap-3 rounded-full py-1 text-white text-shadow-lg"
     >
-      <span>{isPersonal ? "Tema pessoal" : "Tema profissional"}</span>
+      <span className="whitespace-nowrap max-[359px]:hidden">{isPersonal ? "Tema pessoal" : "Tema profissional"}</span>
       <span
         className={`relative h-7 w-14 rounded-full border border-white/30 transition-colors duration-300 ${
           isPersonal ? "bg-primary" : "bg-neutral-800"

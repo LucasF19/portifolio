@@ -20,28 +20,25 @@ export type Project = {
 
 export const linkTypes: Record<
   LinkType,
-  { label: string; buttonLabel: string; externalLabel: string; icon: IconType; color: string }
+  { label: string; buttonLabel: string; externalLabel: string; icon: IconType }
 > = {
   site: {
     label: "Site ao vivo",
     buttonLabel: "Ver site",
     externalLabel: "Abrir em nova aba",
     icon: FaGlobe,
-    color: "#4ADE80",
   },
   design: {
     label: "Apenas design",
     buttonLabel: "Ver design",
     externalLabel: "Abrir no Figma",
     icon: FaFigma,
-    color: "#D8A6FF",
   },
   github: {
     label: "Código-fonte",
     buttonLabel: "Ver código",
     externalLabel: "Abrir no GitHub",
     icon: FaGithub,
-    color: "#CBD5E1",
   },
 };
 
@@ -51,7 +48,7 @@ export const projects: Project[] = [
     description: "Aplicativo para exibição de filmes, com dados consumidos de uma API externa.",
     technologies: ["React", "MUI", "TMDB", "Node.js"],
     image: imovie,
-    link: "https://i-movie-vmuy.vercel.app/home",
+    link: "https://i-movie-vmuy.vercel.app",
     linkType: "site",
   },
   {
@@ -80,7 +77,7 @@ export const projects: Project[] = [
   },
   {
     title: "Floryu",
-    description: "Protótipo de uma loja online de flores.",
+    description: "Redesign de uma loja virtual de flores, com uma interface renovada.",
     technologies: ["Figma"],
     image: floryu,
     link: "https://www.figma.com/design/NDZsiJGuWhHhyZf1O32QVz/Floricultura?m=auto&t=39XiEqvVZKruJRvy-1",

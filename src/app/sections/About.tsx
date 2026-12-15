@@ -44,12 +44,12 @@ export function About({ theme }: { theme: Theme }) {
   }, [selectedId]);
 
   return (
-    <section id="about" className="px-5 pb-12 pt-10 lg:px-9">
+    <section id="about" className="px-5 scroll-mt-18 pt-15 pb-8 lg:px-9">
       <div className="mx-auto grid max-w-[1600px] gap-x-10 gap-y-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <SectionHeading
             title="Sobre"
-            description="Sou desenvolvedor full stack no Rio de Janeiro. Desde 2022 construo plataformas web para empresas e para o setor público, do front-end em React e Angular às APIs em Node.js. Também desenho interfaces no Figma, o que me ajuda a levar um projeto da ideia ao código."
+            description="Sou desenvolvedor full stack no Rio de Janeiro. Desde 2022 construo plataformas web para empresas e para o setor público, do front-end em React e Angular às APIs em Node.js."
           />
 
           <motion.ul

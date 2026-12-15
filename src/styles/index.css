@@ -73,6 +73,23 @@
   }
 }
 
+/* Do branco ao fundo escuro, passando pelas cores do tema. A luminosidade cai em passos
+   parecidos, para nenhuma faixa ficar marcada. */
+.hero-fade {
+  background: linear-gradient(
+    in oklab,
+    #fff 0,
+    color-mix(in oklab, var(--theme-soft) 22%, #fff) 14%,
+    color-mix(in oklab, var(--theme-soft) 60%, #fff) 25%,
+    color-mix(in oklab, var(--theme-soft) 90%, var(--theme-primary)) 36%,
+    color-mix(in oklab, var(--theme-soft) 58%, var(--theme-primary)) 46%,
+    color-mix(in oklab, var(--theme-soft) 26%, var(--theme-primary)) 57%,
+    var(--theme-primary) 66%,
+    color-mix(in oklab, var(--theme-primary) 45%, #080b1a) 80%,
+    #080b1a 100%
+  );
+}
+
 /* README do GitHub exibido na janela de projetos. */
 .readme {
   line-height: 1.65;
