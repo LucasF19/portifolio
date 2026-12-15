@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { motion } from "framer-motion";
+import { HiOutlineCursorClick } from "react-icons/hi";
 
 import { strengths } from "../../data/about";
 import { technologies } from "../../data/technologies";
@@ -44,8 +45,8 @@ export function About({ theme }: { theme: Theme }) {
   }, [selectedId]);
 
   return (
-    <section id="about" className="px-5 scroll-mt-18 pt-15 pb-8 lg:px-9">
-      <div className="mx-auto grid max-w-[1600px] gap-x-10 gap-y-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section id="about" className="px-5 scroll-mt-18 pt-5 pb-8 lg:px-9">
+      <div className="mx-auto grid max-w-[1600px] gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <SectionHeading
             title="Sobre"
@@ -76,6 +77,12 @@ export function About({ theme }: { theme: Theme }) {
               </motion.li>
             ))}
           </motion.ul>
+          <p className="mt-5 flex items-center gap-2 text-[15px] leading-tight text-white/75">
+            <HiOutlineCursorClick aria-hidden className="-mt-1 size-5 shrink-0 text-soft" />
+            <span>
+              Clique em uma <span className="text-soft">tecnologia</span> para saber como eu a uso
+            </span>
+          </p>
         </div>
 
         <div

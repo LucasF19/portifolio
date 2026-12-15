@@ -55,9 +55,6 @@ function Banner({ theme }: { theme: Theme }) {
         style={{ y: reduceMotion ? 0 : y }}
         className="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover"
       />
-      <p className="absolute bottom-4 left-4 mr-4 rounded-2xl bg-ink/80 px-4 pb-1.5 pt-2">
-        Clique em uma tecnologia para saber como eu a uso
-      </p>
     </div>
   );
 }
