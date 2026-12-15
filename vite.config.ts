@@ -1,36 +1,39 @@
-import { defineConfig } from 'vite'
-import path from 'path'
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 
+/**
+ * LinkedIn e WhatsApp só mostram a imagem de prévia se a URL for absoluta.
+ * Na Vercel o domínio é detectado sozinho; em outro host, defina SITE_URL no build.
+ */
+function absoluteSocialTags(): Plugin {
+  const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL } = process.env;
+  const siteUrl = (
+    SITE_URL ??
+    (VERCEL_PROJECT_PRODUCTION_URL && `https://${VERCEL_PROJECT_PRODUCTION_URL}`)
+  )?.replace(/\/$/, "");
 
-function figmaAssetResolver() {
   return {
-    name: 'figma-asset-resolver',
-    resolveId(id) {
-      if (id.startsWith('figma:asset/')) {
-        const filename = id.replace('figma:asset/', '')
-        return path.resolve(__dirname, 'src/assets', filename)
+    name: "absolute-social-tags",
+    transformIndexHtml() {
+      const image = `${siteUrl ?? ""}/og-image.jpg`;
+      const tags: HtmlTagDescriptor[] = [
+        { tag: "meta", attrs: { property: "og:image", content: image } },
+        { tag: "meta", attrs: { name: "twitter:image", content: image } },
+      ];
+
+      if (siteUrl) {
+        tags.push(
+          { tag: "meta", attrs: { property: "og:url", content: `${siteUrl}/` } },
+          { tag: "link", attrs: { rel: "canonical", href: `${siteUrl}/` } },
+        );
       }
+
+      return tags;
     },
-  }
+  };
 }
 
 export default defineConfig({
-  plugins: [
-    figmaAssetResolver(),
-    // The React and Tailwind plugins are both required for Make, even if
-    // Tailwind is not being actively used – do not remove them
-    react(),
-    tailwindcss(),
-  ],
-  resolve: {
-    alias: {
-      // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
-
-  // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
-  assetsInclude: ['**/*.svg', '**/*.csv'],
-})
+  plugins: [react(), tailwindcss(), absoluteSocialTags()],
+});

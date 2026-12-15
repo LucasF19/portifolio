@@ -1,7 +1,156 @@
-@import './fonts.css';
-@import './tailwind.css';
-@import './theme.css';
+@import "tailwindcss";
 
-body {
-  font-family: "Josefin Sans", sans-serif;
+/* Cada tema define as mesmas variáveis; os componentes só usam os nomes do @theme. */
+:root,
+[data-theme="professional"] {
+  --theme-primary: #18597a;
+  --theme-soft: #97cbff;
+  --theme-tile: #37637e;
+  --theme-tile-border: #97cbff;
+  --theme-card-border: #37637f;
+  --theme-overlay: rgb(26 52 79 / 0.35);
+  --theme-from: #071624;
+  --theme-to: #001f3e;
+  --theme-cta: #80d8ff;
+  --theme-cta-text: #0a4560;
+  --theme-highlight: #3690ea;
+}
+
+[data-theme="personal"] {
+  --theme-primary: #5645a6;
+  --theme-soft: #b3b0ff;
+  --theme-tile: #28275e;
+  --theme-tile-border: #6562c9;
+  --theme-card-border: #3d3b8a;
+  --theme-overlay: rgb(26 35 85 / 0.45);
+  --theme-from: #0b0a31;
+  --theme-to: #1a0733;
+  --theme-cta: #a0a0f1;
+  --theme-cta-text: #23236f;
+  --theme-highlight: #9d4edd;
+}
+
+@theme inline {
+  --font-sans: "Josefin Sans", sans-serif;
+  --color-ink: #080b1a;
+  --color-surface: #121525;
+  --color-primary: var(--theme-primary);
+  --color-soft: var(--theme-soft);
+  --color-tile: var(--theme-tile);
+  --color-tile-border: var(--theme-tile-border);
+  --color-card-border: var(--theme-card-border);
+  --color-overlay: var(--theme-overlay);
+  --color-from: var(--theme-from);
+  --color-to: var(--theme-to);
+  --color-cta: var(--theme-cta);
+  --color-cta-text: var(--theme-cta-text);
+  --color-highlight: var(--theme-highlight);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #080b1a;
+  }
+
+  body {
+    color: #f3f3f3;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-soft);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* README do GitHub exibido na janela de projetos. */
+.readme {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  & > * + *,
+  & div > * + * {
+    margin-top: 1rem;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+  }
+  & h1 {
+    font-size: 2rem;
+  }
+  & h2 {
+    margin-top: 2rem;
+    padding-bottom: 0.4rem;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  & h3 {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+  }
+  & .anchor {
+    display: none;
+  }
+  & a {
+    color: var(--theme-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & ul {
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+  & ol {
+    padding-left: 1.4rem;
+    list-style: decimal;
+  }
+  & code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.1);
+    font-size: 0.9em;
+  }
+  & pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 10px;
+    background: rgb(0 0 0 / 0.35);
+
+    & code {
+      padding: 0;
+      background: none;
+    }
+  }
+  & img {
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  & hr {
+    border-color: rgb(255 255 255 / 0.12);
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  & th,
+  & td {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
 }

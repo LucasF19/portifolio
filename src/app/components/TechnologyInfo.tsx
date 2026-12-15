@@ -1,215 +1,133 @@
-import React from "react";
+import { useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { HiOutlineX } from "react-icons/hi";
 
-interface TechnologyInfoProps {
-  theme: {
-    primaryColor: string;
-    subtitle: string;
-    iconBorder: string;
-    cardIconBg: string;
-    borderCardsAbout: string;
-    tagsAboutBg: string;
-    titleAboutInfo: string;
-  };
-  selectedTech: number | null;
-  technologies: Array<{
-    id: number;
-    name: string;
-    description: string;
-    icon: React.ElementType;
-    tags: string[];
-    whyUse: string;
-    whereUse: string;
-    documentation: string;
-  }>;
-  image: string;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
+import bannerPersonal from "../../assets/images/backgrounds/banner-personal.webp";
+import bannerProfessional from "../../assets/images/backgrounds/banner-professional.webp";
+import type { Technology } from "../../data/technologies";
+import type { Theme } from "../theme";
+
+type TechnologyInfoProps = {
+  theme: Theme;
+  technology: Technology | null;
+  onClose: () => void;
+};
+
+const fade = {
+  initial: { opacity: 0, scale: 0.98 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.98 },
+  transition: { duration: 0.25 },
+};
+
+export function TechnologyInfo({ theme, technology, onClose }: TechnologyInfoProps) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {technology ? (
+        <motion.div key={technology.id} {...fade}>
+          <Details technology={technology} onClose={onClose} />
+        </motion.div>
+      ) : (
+        <motion.div key="banner" {...fade}>
+          <Banner theme={theme} />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
-export function TechnologyInfo({
-  selectedTech,
-  technologies,
-  image,
-  onMouseEnter,
-  onMouseLeave,
-  theme
-}: TechnologyInfoProps) {
-  if (selectedTech !== null) {
-    const tech = technologies[selectedTech];
-    const Icon = tech.icon;
-
-    return (
-      <div
-        onClick={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        className="
-          mt-6
-          relative
-          overflow-hidden
-          rounded-[25px]
-          border
-          min-h-[270px]
-
-          animate-in
-          fade-in
-          zoom-in-[0.98]
-          duration-500
-
-          before:absolute
-          before:top-0
-          before:left-[-120%]
-          before:w-[70%]
-          before:h-full
-          before:skew-x-[-25deg]
-          before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent)]
-          before:animate-[shine_1.8s_ease_forwards]
-        "
-        style={{
-          background: `linear-gradient(135deg, ${theme.cardIconBg}, #07142a)`,
-        }}
-      >
-        <div
-          className="
-            absolute
-            inset-0
-            animate-pulse
-          "
-          style={{
-            background: `
-              radial-gradient(
-                circle at top right,
-                ${theme.primaryColor}40,
-                transparent 35%
-              )
-            `,
-            animationDuration: "4s"
-          }}
-        />
-        <div className="relative z-10 flex h-full">
-          <div className="w-[280px] py-10 px-11 border-1 flex flex-col justify-center items-center">
-            <div className="w-full h-full p-[40px] rounded-[50px] border flex items-center justify-center" style={{
-              background: theme.cardIconBg,
-              borderColor: theme.iconBorder,
-              boxShadow: `0 0 25px ${theme.primaryColor}55`
-            }}>
-              <Icon
-                className="
-                  w-full
-                  h-full
-                  text-white
-                  animate-in
-                  fade-in
-                  zoom-in
-                  duration-500
-                "
-              />
-            </div>
-          </div>
-
-          <div className="flex-1 gap-4 py-4 px-8 flex flex-col justify-between">
-            <div className="flex flex-col items-start">
-              <a
-                href={tech.documentation}
-                target="_blank"
-                rel="noreferrer"
-                className="
-                  font-bold
-                  flex
-                  items-center
-                  gap-2
-                  text-[30px]
-                  hover:!text-white
-                  duration-300
-                  transition-all
-                "
-                style={{
-                  color: theme.subtitle
-                }}
-              >
-                {tech.name}
-                <FaExternalLinkAlt className="w-3 h-3" />
-              </a>
-
-              <p className="text-[#f3f3f3] text-[14px] tracking-[1px] max-w-[900px]">
-                {tech.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              {tech.tags.map((tag) => (
-                <div
-                  key={tag}
-                  className="
-                    px-4
-                    py-2
-                    rounded-full
-                    border
-                    text-[13px]
-                    tracking-[1px]
-                    cursor-default
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:scale-105
-                    hover:shadow-[0_0_20px_rgba(255,255,255,0.12)]
-                  "
-                  style={{
-                    background: theme.cardIconBg,
-                    borderColor: theme.iconBorder,
-                    color: "#f3f3f3"
-                  }}
-                >
-                  {tag}
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-5">
-              <div className="rounded-[18px] border py-3 px-5" style={{
-                borderColor: theme.borderCardsAbout,
-                background: `${theme.cardIconBg}55`
-              }}>
-                <span className="text-[13px] uppercase tracking-[2px]" style={{
-                  color: theme.subtitle
-                }}>
-                  Por que utilizo?
-                </span>
-
-                <p className="text-[#f3f3f3] text-[15px] leading-[28px] mt-3">
-                  {tech.whyUse}
-                </p>
-              </div>
-
-              <div className="rounded-[18px] border py-3 px-5" style={{
-                borderColor: theme.borderCardsAbout,
-                background: `${theme.cardIconBg}55`
-              }}>
-                <span className="text-[13px] uppercase tracking-[2px]" style={{
-                  color: theme.subtitle
-                }}>
-                  Onde utilizo?
-                </span>
-
-                <p className="text-[#f3f3f3] text-[15px] leading-[28px] mt-3">
-                  {tech.whereUse}
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+function Banner({ theme }: { theme: Theme }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <div className="mt-6 h-[285px] w-full rounded-[25px] overflow-hidden border">
-      <img
-        src={image}
-        className="w-full h-full object-cover animate-in fade-in duration-500"
-        style={{ objectPosition: "center" }}
+    <div
+      ref={ref}
+      className="relative h-[312px] overflow-hidden rounded-3xl border border-white/10"
+    >
+      <motion.img
+        src={theme === "personal" ? bannerPersonal : bannerProfessional}
+        alt=""
+        loading="lazy"
+        style={{ y: reduceMotion ? 0 : y }}
+        className="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover"
       />
+      <p className="absolute bottom-4 left-4 mr-4 rounded-2xl bg-ink/80 px-4 pb-1.5 pt-2">
+        Clique em uma tecnologia para saber como eu a uso
+      </p>
+    </div>
+  );
+}
+
+function Details({ technology, onClose }: { technology: Technology; onClose: () => void }) {
+  const Icon = technology.icon;
+
+  return (
+    <div className="relative flex min-h-[285px] flex-col gap-6 overflow-hidden rounded-3xl border border-white/10 bg-linear-135 from-primary/70 to-[#07142a] p-6 md:flex-row md:items-center md:gap-10 md:p-9">
+      <motion.div
+        aria-hidden
+        initial={{ x: "-120%" }}
+        animate={{ x: "320%" }}
+        transition={{ duration: 1.4, ease: "easeInOut" }}
+        className="absolute inset-y-0 left-0 w-1/2 bg-linear-90 from-transparent via-white/10 to-transparent"
+      />
+
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Fechar detalhes"
+        className="absolute right-4 top-4 z-10 rounded-full p-2 text-white/80 transition hover:bg-white/10 hover:text-white"
+      >
+        <HiOutlineX className="size-5" />
+      </button>
+
+      <motion.div
+        initial={{ scale: 0.6, rotate: -12 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 220, damping: 15 }}
+        className="flex size-24 shrink-0 items-center justify-center rounded-3xl border border-tile-border bg-tile md:size-44 md:rounded-[44px]"
+      >
+        <Icon aria-hidden className="size-14 text-white md:size-24" />
+      </motion.div>
+
+      <div className="relative flex-1">
+        <a
+          href={technology.documentation}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 text-3xl font-bold text-soft transition-colors hover:text-white"
+        >
+          {technology.name}
+          <FaExternalLinkAlt aria-hidden className="size-3" />
+          <span className="sr-only">(documentação)</span>
+        </a>
+        <p className="max-w-[75ch] leading-relaxed">{technology.description}</p>
+
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {technology.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-tile-border/60 bg-tile/60 px-3.5 pb-1 pt-1.5 text-[15px]"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        <dl className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
+          <div>
+            <dt className="font-semibold text-soft">Por que utilizo?</dt>
+            <dd className="mt-1 leading-relaxed">{technology.whyUse}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-soft">Onde utilizo?</dt>
+            <dd className="mt-1 leading-relaxed">{technology.whereUse}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   );
 }

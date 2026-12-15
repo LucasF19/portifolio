@@ -1,0 +1,29 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start portfolio dev server",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"dev",
+				"--host",
+				"0.0.0.0"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Start portfolio dev server npm",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"0.0.0.0"
+			],
+			"isBackground": true
+		}
+	]
+}

@@ -1,25 +1,34 @@
-import React from "react";
+import type { Theme } from "../theme";
 
-interface ThemeToggleProps {
-  isPersonal: boolean;
+type ThemeToggleProps = {
+  theme: Theme;
   onToggle: () => void;
-  primaryColor: string;
-}
+};
 
-export function ThemeToggle({ isPersonal, onToggle, primaryColor }: ThemeToggleProps) {
+export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
+  const isPersonal = theme === "personal";
+
   return (
-    <div className="flex flex-col items-center gap-[8px]">
-      <p className="text-white text-[13px] font-bold tracking-[1.92px] drop-shadow-md">VFX</p>
-      <button
-        onClick={onToggle}
-        className="relative w-[55px] h-[27px] rounded-full transition-all duration-300 hover:opacity-90"
-        style={{ backgroundColor: isPersonal ? "#5645A6" : "#282828" }}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isPersonal}
+      aria-label="Tema pessoal"
+      onClick={onToggle}
+      className="flex items-center gap-3 rounded-full py-1 text-white text-shadow-lg"
+    >
+      <span>{isPersonal ? "Tema pessoal" : "Tema profissional"}</span>
+      <span
+        className={`relative h-7 w-14 rounded-full border border-white/30 transition-colors duration-300 ${
+          isPersonal ? "bg-primary" : "bg-neutral-800"
+        }`}
       >
-        <div
-          className="absolute top-1/2 -translate-y-1/2 w-[21px] h-[21px] rounded-full bg-[#F2EFFF] transition-all duration-300 shadow-md"
-          style={{ left: isPersonal ? 'calc(100% - 24px)' : '3px' }}
+        <span
+          className={`absolute left-0.5 top-0.5 size-5.5 rounded-full bg-white shadow-md transition-transform duration-300 ${
+            isPersonal ? "translate-x-7" : ""
+          }`}
         />
-      </button>
-    </div>
+      </span>
+    </button>
   );
 }
